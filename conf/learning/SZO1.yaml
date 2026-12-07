@@ -1,0 +1,27 @@
+rule: SZO1
+grad_clip: adaptive           # paper recipe; "adaptive" = scale-free tail clip, 0 = off
+grad_clip_adaptive_factor: 5.0  # adaptive: clip a tensor's estimate to factor x median of its last `window` norms
+grad_clip_adaptive_warmup: 50   # adaptive: estimates recorded per tensor before clipping starts
+grad_clip_adaptive_window: 100  # adaptive: number of recent norms in the running median
+batch_mode: true              # true (default, per-sample credit)=one probe per batch element, shaped by that element's OWN Gramian C_b. Conv:
+                              # C_b is the sample's patch Gramian (rank up to min(L, d)), any kappa, one kernel per element
+                              # shared over positions. Linear: C_b is rank one, kappa drops out and the layer is built as
+                              # SZOINF batch_mode (identical estimator).
+                              # false (per-batch credit)=one probe shared by the batch, shaped by the BATCH Gramian
+
+noise:
+  scale: 1e-4
+  num_samples: 1              # typically overwritten in main config
+  estimate_act_fn_grad: false # activation awareness: weight each example's credit per output unit by w = s^2,
+                              # s = slope of the nonlinearity after the layer (x the max-pool mask). Node-space rules
+                              # weight their node credit (NP, NTWP); weight-space rules (WP, SZO1,
+                              # SZOINF) weight each loss differential per (example, channel) before aggregating
+  kappa: 1.0                  # spectral exponent kappa >= 0 (probe covariance C^kappa). Per-batch credit: kappa 1 and 2
+                              # use fast paths, other values an eigendecomposition. Per-sample credit: any positive integer
+                              # kappa uses matrix powers only; non-integer kappa needs an eigendecomposition per example.
+
+layer_schedule:
+  mode: sequential            # sequential or simultaneous
+  reuse_clean: auto           # auto: use when supported (one active layer per pass, sequential nn.Sequential net without
+                              # dropout); true: require; false: full passes. Clean pass once per step, rerun only the active stage
+                              # and the noisy rows downstream (same estimates, fewer FLOPs); see PerturbNet._reuse_clean_forward

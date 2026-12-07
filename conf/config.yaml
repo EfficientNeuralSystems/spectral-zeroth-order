@@ -1,0 +1,48 @@
+defaults:
+  - task: CIFARCNN
+  - learning: SZO1          # BP, NP, WP, NTWP, SZO1 or SZOINF
+  - optimizer: sgd          # sgd, adam or soap
+  - scheduler: constant
+  - _self_
+
+seed: 42
+device: auto
+data:
+  dataset_root: ./datasets
+  split_seed: 42
+  loader_seed: null  # null uses the run seed for shuffle/worker streams
+  val_fraction: 0.2
+  gpu_resident: auto  # auto: Fashion-MNIST and CIFAR-10 live on the GPU as uint8 (normalised and augmented
+                      # per batch there, no loader workers) when device is CUDA; false: the CPU DataLoader path
+experiment_name: "default"
+learning:
+  noise:
+    num_samples: 1
+
+training:
+  nb_epochs: 250
+  batch_size: 128
+  eval_train: true          # false skips the full train-set evaluation at every epoch boundary;
+                            # running train loss/accuracy from the training steps (training_loss, training_acc)
+                            # are recorded either way; train_* columns (and plots reading them) need true
+  validation: true          # true: hold out a validation split of the training data; false: train on all of it
+                            # and evaluate on the test set
+  save_latest_model: false
+  save_best_model: false    # selection checkpoint on the val split; refused when validation=false (official test)
+  resume_from: null         # exact continuation from a checkpoint of this code; a larger nb_epochs extends a run
+  checkpoint_dir: null      # chained jobs: save the latest checkpoint and CSVs here every epoch, resume from it when
+                            # present, write DONE when finished or diverged (a later job then exits before loading
+                            # data; a larger nb_epochs extends a finished run). One job per folder.
+  init_from: null           # new run starting from a checkpoint's weights (fresh schedule, epochs and metrics)
+  init_optimizer: false     # with init_from: also take the optimizer state (momentum etc.); lr comes from this config
+  num_workers: 4             # CPU DataLoader path only (data.gpu_resident)
+  eval_batch_size: null      # null: batch_size for CPU loaders, 1024 for GPU-resident data (evaluation is forward only)
+  cpu_threads: 2
+  train_limit: null  # smoke tests and quick subsets only; null uses the entire train split
+  eval_limit: null
+  abort_loss: null  # optional instability guard: stop when a training batch loss exceeds it
+
+wandb:
+  project: "spectral-zeroth-order"
+  entity: null
+  mode: "disabled"

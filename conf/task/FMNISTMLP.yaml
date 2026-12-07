@@ -1,0 +1,10 @@
+dataset: FMNIST
+
+loss_func:
+  type: CCE  # CCE or MSE
+  label_smoothing: 0.1
+
+network:
+  type: MLP
+  hidden_layer_sizes: [500]
+  bias: true

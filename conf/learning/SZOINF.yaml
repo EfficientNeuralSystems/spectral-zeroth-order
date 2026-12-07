@@ -1,0 +1,21 @@
+rule: SZOINF
+grad_clip: adaptive           # paper recipe; "adaptive" = scale-free tail clip, 0 = off
+grad_clip_adaptive_factor: 5.0  # adaptive: clip a tensor's estimate to factor x median of its last `window` norms
+grad_clip_adaptive_warmup: 50   # adaptive: estimates recorded per tensor before clipping starts
+grad_clip_adaptive_window: 100  # adaptive: number of recent norms in the running median
+input_selection: energy_weighted_mean  # representative input a*: energy_weighted_mean or leading_eigenvector
+batch_mode: true             # true=one rank-1 perturbation per batch element; false=a single global a* for the whole batch
+
+noise:
+  scale: 1e-4
+  num_samples: 1              # typically overwritten in main config
+  estimate_act_fn_grad: false # activation awareness: weight each example's credit per output unit by w = s^2,
+                              # s = slope of the nonlinearity after the layer (x the max-pool mask). Node-space rules
+                              # weight their node credit (NP, NTWP); weight-space rules (WP, SZO1,
+                              # SZOINF) weight each loss differential per (example, channel) before aggregating
+
+layer_schedule:
+  mode: sequential            # sequential or simultaneous
+  reuse_clean: auto           # auto: use when supported (one active layer per pass, sequential nn.Sequential net without
+                              # dropout); true: require; false: full passes. Clean pass once per step, rerun only the active stage
+                              # and the noisy rows downstream (same estimates, fewer FLOPs); see PerturbNet._reuse_clean_forward

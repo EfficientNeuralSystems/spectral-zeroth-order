@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local settings (copy .env.example to .env)
+.env
+
+# Datasets, runs, checkpoints and logs
+datasets/
+outputs/
+multirun/
+wandb/
+*.pt
+
+# Generated plots (figures/make_all.sh writes figures/out/; the notebook writes plots/)
+figures/out/
+plots/
+
+# Alignment-notebook results
+*.pkl
+
+# Starting points of experiments/paper_runs.py bvp
+checkpoints/

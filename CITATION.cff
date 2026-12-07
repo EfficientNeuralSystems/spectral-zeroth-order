@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Spectral zeroth-order learning (SZO-kappa): code for 'An Educated Guess'"
+authors:
+  - family-names: "Hübotter"
+    given-names: "Justus F."
+  - family-names: "Thill"
+    given-names: "Serge"
+  - family-names: "van Gerven"
+    given-names: "Marcel"
+  - family-names: "Ahmad"
+    given-names: "Nasir"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+repository-code: "https://github.com/EfficientNeuralSystems/spectral-zeroth-order"
+url: "https://arxiv.org/abs/2611.08712"
+preferred-citation:
+  type: conference-paper
+  title: "An Educated Guess: Deriving Statistically Aligned Gradient Estimates for Zeroth-Order Optimisation"
+  authors:
+    - family-names: "Hübotter"
+      given-names: "Justus F."
+    - family-names: "Thill"
+      given-names: "Serge"
+    - family-names: "van Gerven"
+      given-names: "Marcel"
+    - family-names: "Ahmad"
+      given-names: "Nasir"
+  collection-title: "Advances in Neural Information Processing Systems"
+  volume: 39
+  url: "https://openreview.net/forum?id=kMdijHwnR7"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.08712"
+      description: "arXiv preprint"
+  conference:
+    name: "NeurIPS 2026"
+  year: 2026

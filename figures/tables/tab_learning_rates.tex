@@ -1,0 +1,21 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Fashion-MNIST} & \multicolumn{3}{c}{CIFAR-10} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Method} & SGD & Adam & SOAP & SGD & Adam & SOAP \\
+\midrule
+BP & $10^{-2}$ & $3\times10^{-5}$ & $10^{-5}$ & $3\times10^{-2}$ & $3\times10^{-4}$ & $10^{-4}$ \\
+NP & $10^{-3}$ & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-4}$ & $10^{-4}$ & $10^{-4}$ \\
+WP (SZO-0) & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ & $3\times10^{-4}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+NTWP & $10^{-3}$ & $3\times10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $10^{-4}$ & $10^{-4}$ \\
+SZO-1 & $10^{-3}$ & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-3}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+SZO-$\infty$ & $10^{-3}$ & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-3}$ & $10^{-4}$ & $10^{-4}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Activation-aware}} \\
+NP & $3\times10^{-2}$ & $3\times10^{-5}$ & $10^{-4}$ & $10^{-3}$ & $3\times10^{-4}$ & $10^{-4}$ \\
+WP (SZO-0) & $10^{-4}$ & $10^{-4}$ & $10^{-4}$ & $3\times10^{-3}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+NTWP & $10^{-2}$ & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-2}$ & $3\times10^{-4}$ & $10^{-4}$ \\
+SZO-1 & $3\times10^{-2}$ & $3\times10^{-5}$ & $10^{-4}$ & $10^{-2}$ & $3\times10^{-4}$ & $3\times10^{-4}$ \\
+SZO-$\infty$ & $3\times10^{-2}$ & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-3}$ & $10^{-4}$ & $3\times10^{-5}$ \\
+\bottomrule
+\end{tabular}

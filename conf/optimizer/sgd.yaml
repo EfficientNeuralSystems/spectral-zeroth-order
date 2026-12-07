@@ -1,0 +1,5 @@
+type: sgd
+fwd_lr: 1e-3
+nesterov: false
+momentum: 0.0
+weight_decay: 0.0

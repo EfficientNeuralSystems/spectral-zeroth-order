@@ -1,0 +1,38 @@
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Symbol} & \textbf{Value} \\
+\midrule
+\multicolumn{3}{l}{\textit{Architecture and data}} \\
+\midrule
+Architecture Fashion-MNIST &  & MLP, $784{-}500{-}10$ \\
+Architecture CIFAR-10 &  & CNN, $[32,32,\mathrm{pool},64,64,\mathrm{pool},16_{1\times1}]\to 10$ \\
+Activation function &  & Leaky ReLU \\
+Preprocessing &  & Fashion-MNIST: normalise; CIFAR-10: normalise, random crop (padding 4), horizontal flip \\
+Loss &  & Cross-entropy with label smoothing $0.1$ \\
+Data splits &  & Calibration: 80/20 split of the training set; final runs: full training set, test set \\
+\midrule
+\multicolumn{3}{l}{\textit{Training setup}} \\
+\midrule
+Batch size & $B$ & $128$ \\
+Epochs &  & $250$ \\
+Random seeds &  & $3$ per learning rate (calibration); $10$ (SGD) and $5$ (Adam, SOAP) final runs; $20$ gradient alignment \\
+Numerical precision &  & FP32 (TF32 off) \\
+Gradient clipping &  & Adaptive, per parameter tensor: norm capped at $5\times$ the (lower) median of the previous $100$ norms (after $50$ warm-up steps); perturbation methods only \\
+\midrule
+\multicolumn{3}{l}{\textit{Optimisation}} \\
+\midrule
+Optimiser &  & SGD without momentum; Adam and SOAP in Appendix~\ref{app:final-accuracies} \\
+Learning rate & $\alpha$ & Per method, optimiser and task (Table~\ref{tab:lrs}); constant schedule \\
+Learning-rate selection &  & Half-decade grid; lowest validation loss over the last $10$ epochs among learning rates where every seed completed \\
+Weight decay & $\lambda$ & $0$ \\
+\midrule
+\multicolumn{3}{l}{\textit{Perturbation and probing}} \\
+\midrule
+Number of probes per step & $n$ & $1$, unless specified otherwise \\
+Perturbation distribution, scale & $\epsilon$ & Gaussian, $1\times 10^{-4}$ \\
+SZO-$\kappa$ values & $\kappa$ & $\kappa\in\{1,\infty\}$ (sweep in Appendix~\ref{app:kappa-sweep}) \\
+Probing mode & & Iterative (simultaneous only in Appendix~\ref{app:seq-vs-sim}) \\
+Credit assignment & & Per-sample for NP, NTWP, SZO-1, SZO-$\infty$; per-batch for WP \\
+Activation-aware probing &  & Off (Appendix~\ref{app:activation-awareness}) \\
+\bottomrule
+\end{tabular}
